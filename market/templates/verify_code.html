@@ -4,176 +4,244 @@
     {% load static %}
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Verify Identity | Construction King SARL</title>
-    
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <title>Verify Identity | MOM'SHOP</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
     <style>
         :root {
-            --primary-accent: #ffc107;
-            --primary-hover: #e0a800;
-            --dark-bg: #2c323f;
-            --card-bg: #ffffff;
-            --text-main: #0f172a;
+            --navy: #0a192f;
+            --navy-soft: #112240;
+            --blue-primary: #2563eb;
+            --blue-hover: #1d4ed8;
+            --blue-light: #eff6ff;
+            --white: #ffffff;
             --text-muted: #64748b;
-            --border-light: #e2e8f0;
-            --input-bg: #f8fafc;
+            --border-color: #e2e8f0;
         }
 
         body {
-            font-family: 'Plus Jakarta Sans', sans-serif;
-            background-color: #f1f5f9;
-            color: var(--text-main);
-            min-height: 100vh;
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, var(--navy) 0%, var(--navy-soft) 55%, #1e3a8a 100%);
+            color: var(--navy);
             display: flex;
-            align-items: center;
             justify-content: center;
-            padding: 20px 15px;
+            align-items: center;
+            min-height: 100vh;
             margin: 0;
+            padding: 20px;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* Subtle background glow accents */
+        body::before,
+        body::after {
+            content: '';
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: 0.25;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        body::before {
+            width: 320px;
+            height: 320px;
+            background: var(--blue-primary);
+            top: -80px;
+            left: -80px;
+        }
+
+        body::after {
+            width: 280px;
+            height: 280px;
+            background: #60a5fa;
+            bottom: -60px;
+            right: -60px;
         }
 
         .verify-container {
-            background: var(--card-bg);
-            border-radius: 16px;
-            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.04);
-            border: 1px solid var(--border-light);
+            position: relative;
+            z-index: 1;
             width: 100%;
-            max-width: 460px;
-            padding: 40px;
+            max-width: 440px;
+            background: var(--white);
+            padding: 44px 38px;
+            border-radius: 24px;
+            box-shadow: 0 25px 50px -12px rgba(2, 12, 27, 0.45);
+            border-top: 5px solid var(--blue-primary);
             text-align: center;
+            animation: cardEnter 0.45s ease-out;
         }
 
-        
-        .brand-badge {
-            font-weight: 700;
-            font-size: 1.5rem;
-            color: var(--text-main);
-            margin-bottom: 8px;
+        @keyframes cardEnter {
+            from {
+                opacity: 0;
+                transform: translateY(18px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
         }
-
-        .brand-badge span {
-            color: var(--primary-accent);
-        }
-
-        .icon-circle {
-            width: 70px;
-            height: 70px;
-            background-color: rgba(255, 193, 7, 0.15);
-            color: var(--primary-hover);
-            border-radius: 50%;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 1.75rem;
-            margin-bottom: 20px;
-        }
-
 
         .icon-box {
-            width: 70px;
-            height: 70px;
-            background: rgba(255, 193, 7, 0.15);
-            color: var(--primary-hover);
-            border-radius: 50%;
+            width: 64px;
+            height: 64px;
+            background: var(--blue-light);
+            color: var(--blue-primary);
+            border-radius: 18px;
             display: flex;
             align-items: center;
             justify-content: center;
             margin: 0 auto 20px auto;
-            font-size: 1.75rem;
+            font-size: 1.65rem;
         }
 
         .logo-area h2 {
-            font-weight: 700;
-            letter-spacing: -0.5px;
+            font-weight: 800;
+            letter-spacing: -0.8px;
             margin: 0;
-            font-size: 1.5rem;
-            color: var(--text-main);
-            text-transform: uppercase;
+            font-size: 1.85rem;
+            color: var(--navy);
         }
 
-        .logo-area span { color: var(--primary-accent); }
+        .logo-area h2 span {
+            color: var(--blue-primary);
+        }
 
-        /* 6-Digit OTP Inputs */
-        .otp-group {
-            display: flex;
-            gap: 10px;
-            justify-content: center;
-            margin-top: 25px;
+        .logo-area p {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            margin: 10px 0 0;
+            line-height: 1.55;
+        }
+
+        .logo-area strong {
+            color: var(--navy);
         }
 
         .otp-input {
-            width: 50px;
-            height: 60px;
-            border: 1.5px solid var(--border-light);
-            border-radius: 10px;
-            font-size: 1.5rem;
+            border: 1.5px solid var(--border-color);
+            padding: 15px 12px 15px 24px; /* Extra left padding offsets letter-spacing for true centering */
+            border-radius: 14px;
+            font-size: 2rem;
             font-weight: 700;
+            letter-spacing: 12px;
             text-align: center;
-            background-color: var(--input-bg);
-            color: var(--text-main);
+            color: var(--navy);
+            background-color: #f8fafc;
             transition: all 0.2s ease;
         }
 
+        .otp-input::placeholder {
+            color: #cbd5e1;
+        }
+
         .otp-input:focus {
-            border-color: var(--primary-accent);
-            background-color: #ffffff;
-            box-shadow: 0 0 0 4px rgba(255, 193, 7, 0.15);
+            border-color: var(--blue-primary);
+            background-color: var(--white);
+            box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.14);
             outline: none;
         }
 
         .btn-submit {
-            background-color: var(--primary-accent);
-            color: #ffffff;
+            background: linear-gradient(135deg, var(--navy) 0%, var(--blue-primary) 100%);
+            color: var(--white);
             border: none;
-            height: 52px;
-            padding: 0 16px;
-            border-radius: 8px;
+            padding: 14px 20px;
+            border-radius: 12px;
             font-weight: 600;
-            font-size: 1rem;
+            font-size: 0.98rem;
             width: 100%;
-            margin-top: 30px;
-            transition: all 0.2s ease;
+            margin-top: 24px;
+            transition: all 0.22s ease;
+            box-shadow: 0 8px 20px -6px rgba(37, 99, 235, 0.45);
         }
 
         .btn-submit:hover {
-            background-color: var(--primary-hover);
-            color: #ffffff;
+            background: linear-gradient(135deg, var(--navy-soft) 0%, var(--blue-hover) 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 12px 24px -6px rgba(37, 99, 235, 0.55);
+        }
+
+        .btn-submit:active {
+            transform: translateY(0);
+        }
+
+        .btn-submit:disabled {
+            opacity: 0.8;
+            cursor: not-allowed;
+            transform: none;
         }
 
         /* Notification Styling */
-        .notification-wrapper { z-index: 1080; width: 90%; max-width: 440px; }
+        .notification-wrapper {
+            z-index: 1080;
+            width: 92%;
+            max-width: 420px;
+        }
+
         .custom-alert {
-            background-color: var(--dark-bg) !important;
-            color: white !important;
-            border: none;
-            border-left: 5px solid var(--primary-accent) !important;
-            border-radius: 4px;
+            background-color: var(--navy) !important;
+            color: var(--white) !important;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-left: 5px solid var(--blue-primary) !important;
+            border-radius: 12px;
+            font-size: 0.9rem;
+            transition: opacity 0.3s ease, transform 0.3s ease;
+        }
+
+        .custom-alert.alert-error,
+        .custom-alert.alert-danger {
+            border-left-color: #ef4444 !important;
+        }
+
+        .custom-alert.alert-success {
+            border-left-color: #22c55e !important;
         }
 
         .resend-link {
             margin-top: 24px;
+            padding-top: 20px;
+            border-top: 1px solid var(--border-color);
             font-size: 0.9rem;
             color: var(--text-muted);
         }
 
+        #timer {
+            color: var(--navy);
+        }
+
         #resend-btn {
-            color: var(--text-main);
+            color: var(--blue-primary);
             text-decoration: none;
             font-weight: 600;
             font-size: 0.9rem;
-            transition: all 0.2s;
+            transition: color 0.2s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
         }
 
         #resend-btn:hover {
+            color: var(--navy);
             text-decoration: underline;
-            color: var(--primary-hover);
         }
 
         @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(5px); }
-            to { opacity: 1; transform: translateY(0); }
+            from {
+                opacity: 0;
+                transform: translateY(6px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
         }
     </style>
 </head>
@@ -182,105 +250,98 @@
 <div class="notification-wrapper position-fixed top-0 start-50 translate-middle-x mt-3">
     {% if messages %}
         {% for message in messages %}
-            <div class="alert custom-alert alert-dismissible fade show shadow-lg" role="alert">
-                <i class="fas fa-info-circle me-2"></i> {{ message }}
-                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="alert" aria-label="Close"></button>
+            <div class="alert custom-alert {% if message.tags %}alert-{{ message.tags }}{% endif %} alert-dismissible fade show shadow-lg d-flex align-items-center" role="alert">
+                <i class="fas {% if 'error' in message.tags %}fa-exclamation-circle text-danger{% elif 'success' in message.tags %}fa-check-circle text-success{% else %}fa-info-circle text-info{% endif %} me-2"></i>
+                <div>{{ message }}</div>
+                <button type="button" class="btn-close btn-close-white ms-auto" data-bs-dismiss="alert" aria-label="Close"></button>
             </div>
         {% endfor %}
     {% endif %}
 </div>
 
 <div class="verify-container">
-    <div class="brand-badge">Construction King <span>Sarl</span></div>
-    
-    <div class="icon-circle">
-        <i class="fas fa-envelope-open-text"></i>
+    <div class="icon-box">
+        <i class="fas fa-shield-halved"></i>
     </div>
 
-    <h4 class="fw-bold mb-1">Verify Your Email</h4>
-    <p class="text-muted small mb-0">We sent a 6-digit verification code to<br><strong class="text-dark">{{ email|default:"your email address" }}</strong></p>
+    <div class="logo-area mb-4">
+        <h2>MOM'<span>SHOP</span></h2>
+        <p>A 6-digit verification code was sent to <br><strong>{{ email }}</strong></p>
+    </div>
 
-
-    <form method="POST" id="otp-form">
+    <form method="POST" id="verifyForm">
         {% csrf_token %}
-        <input type="hidden" name="otp_code" id="hidden-otp">
-        
-        <div class="otp-group">
-            <input type="text" class="otp-input" maxlength="1" pattern="[0-9]" inputmode="numeric" required autofocus>
-            <input type="text" class="otp-input" maxlength="1" pattern="[0-9]" inputmode="numeric" required>
-            <input type="text" class="otp-input" maxlength="1" pattern="[0-9]" inputmode="numeric" required>
-            <input type="text" class="otp-input" maxlength="1" pattern="[0-9]" inputmode="numeric" required>
-            <input type="text" class="otp-input" maxlength="1" pattern="[0-9]" inputmode="numeric" required>
-            <input type="text" class="otp-input" maxlength="1" pattern="[0-9]" inputmode="numeric" required>
+
+        <div class="mb-2">
+            <input
+                type="text"
+                name="otp_code"
+                id="otp_code"
+                maxlength="6"
+                inputmode="numeric"
+                pattern="[0-9]{6}"
+                class="form-control otp-input"
+                placeholder="000000"
+                required
+                autofocus
+                autocomplete="one-time-code"
+            >
         </div>
 
-        <button type="submit" class="btn-submit">
-            Verify & Proceed
+        <button type="submit" class="btn-submit" id="submitBtn">
+            Verify &amp; Secure Account <i class="fas fa-arrow-right ms-2"></i>
         </button>
 
         <div class="resend-link">
             <p class="small text-muted mb-1">Didn't receive the code?</p>
             <div id="timer-container">
-                <span class="text-muted small">Resend available in <strong id="timer" class="text-dark">60</strong>s</span>
+                <span class="text-muted small">Resend available in <strong id="timer">60</strong>s</span>
             </div>
-            <a href="{% url 'resend_otp' %}" id="resend-btn" class="d-none">Resend New Code</a>
+            <a href="{% url 'resend_otp' %}" id="resend-btn" class="d-none">
+                <i class="fas fa-rotate-right"></i> Resend New Code
+            </a>
         </div>
     </form>
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
 <script>
-    // Alert Close Fix
-    document.addEventListener('click', function (event) {
-        if (event.target.classList.contains('btn-close') || event.target.closest('.btn-close')) {
-            const alert = event.target.closest('.alert');
-            if (alert) {
-                alert.style.opacity = "0";
-                setTimeout(() => alert.remove(), 300);
-            }
+    // Dismiss helper for alerts
+    function dismissAlert(alert) {
+        if (!alert) return;
+        alert.style.opacity = '0';
+        alert.style.transform = 'translateY(-10px)';
+        setTimeout(() => alert.remove(), 300);
+    }
+
+    document.addEventListener('click', (event) => {
+        const closeBtn = event.target.closest('.btn-close');
+        if (closeBtn) {
+            dismissAlert(closeBtn.closest('.alert'));
         }
     });
 
-    // 6-Digit OTP Box Input logic
-    const inputs = document.querySelectorAll('.otp-input');
-    const hiddenOtp = document.getElementById('hidden-otp');
-    const form = document.getElementById('otp-form');
+    setTimeout(() => {
+        document.querySelectorAll('.alert').forEach(dismissAlert);
+    }, 5000);
 
-    inputs.forEach((input, index) => {
-        input.addEventListener('input', (e) => {
-            if (e.target.value.length === 1 && index < inputs.length - 1) {
-                inputs[index + 1].focus();
-            }
-        });
-
-        input.addEventListener('keydown', (e) => {
-            if (e.key === 'Backspace' && !input.value && index > 0) {
-                inputs[index - 1].focus();
-            }
-        });
-
-        input.addEventListener('paste', (e) => {
-            e.preventDefault();
-            const pasteData = e.clipboardData.getData('text').trim().slice(0, 6);
-            if (/^\d+$/.test(pasteData)) {
-                pasteData.split('').forEach((char, i) => {
-                    if (inputs[i]) inputs[i].value = char;
-                });
-                if (inputs[Math.min(pasteData.length, inputs.length - 1)]) {
-                    inputs[Math.min(pasteData.length, inputs.length - 1)].focus();
-                }
-            }
-        });
+    // Ensure only digits are entered
+    const otpInput = document.getElementById('otp_code');
+    otpInput.addEventListener('input', () => {
+        otpInput.value = otpInput.value.replace(/[^0-9]/g, '');
     });
 
-    form.addEventListener('submit', () => {
-        let otp = '';
-        inputs.forEach(input => otp += input.value);
-        hiddenOtp.value = otp;
+    // Submit loading state
+    const verifyForm = document.getElementById('verifyForm');
+    const submitBtn = document.getElementById('submitBtn');
+
+    verifyForm.addEventListener('submit', () => {
+        submitBtn.disabled = true;
+        submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin me-2"></i> Verifying...';
     });
 
-    // Resend Timer Countdown
-    document.addEventListener('DOMContentLoaded', function() {
+    // Resend cooldown timer
+    document.addEventListener('DOMContentLoaded', () => {
         let timeLeft = 60;
         const timerDisplay = document.getElementById('timer');
         const timerContainer = document.getElementById('timer-container');
@@ -294,36 +355,10 @@
                 clearInterval(countdown);
                 timerContainer.classList.add('d-none');
                 resendBtn.classList.remove('d-none');
-                resendBtn.style.animation = "fadeIn 0.5s ease";
+                resendBtn.style.animation = 'fadeIn 0.4s ease';
             }
         }, 1000);
     });
-
-    function triggerResend() {
-    if (resendBtn.classList.contains('disabled')) return;
-
-    fetch("{% url 'resend_code' %}", {
-        method: 'POST',
-        headers: {
-            'X-CSRFToken': '{{ csrf_token }}',
-            'Content-Type': 'application/json'
-        },
-        // Send email from template context as fallback
-        body: JSON.stringify({
-            email: "{{ email }}"
-        })
-    })
-    .then(response => response.json())
-    .then(data => {
-        if (data.success) {
-            triggerAlert('A new verification code has been sent to your email.');
-            startTimer();
-        } else {
-            triggerAlert(data.error || 'Failed to resend code.');
-        }
-    })
-    .catch(err => triggerAlert('Network error. Please try again.'));
-}
 </script>
 
 </body>
